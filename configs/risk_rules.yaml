@@ -1,0 +1,41 @@
+# Deterministic risk scoring rules
+# Additive scoring favors stable, explainable changes and keeps docs-only diffs low.
+
+service_weights:
+  auth: 18
+  agent: 16
+  api: 20
+  core: 18
+  integrations: 15
+  tests: 10
+  ci: 12
+  docs: 0
+  configs: 8
+  requirements: 6
+  docker: 10
+  unmapped: 6
+
+criticality_weights:
+  high: 24
+  medium: 12
+  low: 4
+
+change_size:
+  per_file: 2
+  per_50_lines: 4
+
+docs_only_bonus: 25
+config_change_bonus: 8
+ci_change_bonus: 12
+large_pr_bonus: 10
+large_pr_thresholds:
+  files: 12
+  lines: 250
+
+flaky_penalty:
+  default: 8
+
+thresholds:
+  low: 30
+  medium: 60
+  high: 80

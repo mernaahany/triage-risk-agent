@@ -1,0 +1,84 @@
+# Service mapping configuration
+# Each service defines canonical ownership, criticality, and path patterns.
+
+services:
+  - name: auth
+    criticality: high
+    owner: identity-platform
+    patterns:
+      - "backend/auth/**"
+      - "auth/**"
+
+  - name: agent
+    criticality: medium
+    owner: triage-platform
+    patterns:
+      - "app/agent/**"
+      - "agent/**"
+
+  - name: api
+    criticality: high
+    owner: triage-platform
+    patterns:
+      - "app/api/**"
+      - "api/**"
+
+  - name: core
+    criticality: high
+    owner: triage-platform
+    patterns:
+      - "app/core/**"
+      - "app/utils/**"
+      - "core/**"
+
+  - name: integrations
+    criticality: high
+    owner: platform-integrations
+    patterns:
+      - "app/integrations/**"
+      - "integrations/**"
+
+  - name: tests
+    criticality: medium
+    owner: quality-engineering
+    patterns:
+      - "tests/**"
+      - "test/**"
+
+  - name: ci
+    criticality: high
+    owner: developer-experience
+    patterns:
+      - ".github/**"
+      - ".github/workflows/**"
+
+  - name: docs
+    criticality: low
+    owner: technical-writing
+    patterns:
+      - "docs/**"
+      - "README*"
+      - "*.md"
+
+  - name: configs
+    criticality: medium
+    owner: platform-operations
+    patterns:
+      - "configs/**"
+      - "*.yaml"
+      - "*.yml"
+
+  - name: requirements
+    criticality: medium
+    owner: platform-operations
+    patterns:
+      - "requirements*.txt"
+      - "pyproject.toml"
+      - "poetry.lock"
+
+  - name: docker
+    criticality: medium
+    owner: developer-experience
+    patterns:
+      - "Dockerfile*"
+      - "docker/**"

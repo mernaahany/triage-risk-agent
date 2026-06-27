@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+httpx
+pydantic>=2
+pydantic-settings
+python-dotenv
+pyyaml
+langgraph
+langchain-core
+langchain-openai

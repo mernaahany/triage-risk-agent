@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  pr-triage-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - GITHUB_OWNER=${GITHUB_OWNER}
+      - GITHUB_REPO=${GITHUB_REPO}
+      - GITHUB_API_VERSION=2022-11-28
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - OPENROUTER_MODEL=${OPENROUTER_MODEL:-anthropic/claude-sonnet-4}
+      - OPENROUTER_BASE_URL=${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}
+      - OPENROUTER_MAX_COMPLETION_TOKENS=${OPENROUTER_MAX_COMPLETION_TOKENS:-1024}
+      - UIPATH_TRIGGER_URL=${UIPATH_TRIGGER_URL:-}
+      - AUTO_EXECUTE=${AUTO_EXECUTE:-false}
+      - MAX_IMPACTED_TESTS=20
+      - MAX_CHANGED_FILES_FOR_MINIMAL=12
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./configs:/app/configs
+      - ./app:/app/app
+    command: uvicorn app.api.main:app --host 0.0.0.0 --port 8000 --reload
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3

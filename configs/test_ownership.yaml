@@ -1,0 +1,213 @@
+# UiPath Test Manager export, normalized into explicit test records.
+
+services:
+  core:
+    aliases:
+      - auth
+    priority: high
+    requirements:
+      - REQ-CORE-1
+      - REQ-LOGIN-1
+    tests:
+      - test_id: TAP-1
+        name: Login regression
+        service: core
+        requirement_key: REQ-LOGIN-1
+        priority: high
+        tags: [smoke, auth, login]
+        owner: identity-platform
+        duration: 12
+      - test_id: TAP-5
+        name: Session refresh
+        service: core
+        requirement_key: REQ-LOGIN-1
+        priority: high
+        tags: [auth, session]
+        owner: identity-platform
+        duration: 10
+      - test_id: TAP-8
+        name: Token lifecycle
+        service: core
+        requirement_key: REQ-LOGIN-1
+        priority: medium
+        tags: [auth, tokens]
+        owner: identity-platform
+        duration: 18
+
+  api:
+    priority: high
+    requirements:
+      - REQ-API-1
+    tests:
+      - test_id: TAP-2
+        name: API contract smoke
+        service: api
+        requirement_key: REQ-API-1
+        priority: high
+        tags: [smoke, api]
+        owner: triage-platform
+        duration: 8
+      - test_id: TAP-11
+        name: API regression suite
+        service: api
+        requirement_key: REQ-API-1
+        priority: high
+        tags: [api, regression]
+        owner: triage-platform
+        duration: 20
+
+  agent:
+    priority: medium
+    requirements:
+      - REQ-AGENT-1
+    tests:
+      - test_id: TAP-3
+        name: Agent planner
+        service: agent
+        requirement_key: REQ-AGENT-1
+        priority: medium
+        tags: [agent, planner]
+        owner: triage-platform
+        duration: 14
+      - test_id: TAP-4
+        name: Agent execution
+        service: agent
+        requirement_key: REQ-AGENT-1
+        priority: medium
+        tags: [agent, execution]
+        owner: triage-platform
+        duration: 16
+      - test_id: TAP-12
+        name: Agent fallback handling
+        service: agent
+        requirement_key: REQ-AGENT-1
+        priority: medium
+        tags: [agent, fallback]
+        owner: triage-platform
+        duration: 15
+
+  tests:
+    priority: medium
+    requirements:
+      - REQ-TESTS-1
+    tests:
+      - test_id: TAP-6
+        name: Test catalog integrity
+        service: tests
+        requirement_key: REQ-TESTS-1
+        priority: medium
+        tags: [catalog, smoke]
+        owner: quality-engineering
+        duration: 7
+      - test_id: TAP-7
+        name: Test selector coverage
+        service: tests
+        requirement_key: REQ-TESTS-1
+        priority: medium
+        tags: [selector, regression]
+        owner: quality-engineering
+        duration: 13
+      - test_id: TAP-15
+        name: Flaky test detector
+        service: tests
+        requirement_key: REQ-TESTS-1
+        priority: medium
+        tags: [flaky, analytics]
+        owner: quality-engineering
+        duration: 11
+
+  integrations:
+    priority: high
+    requirements:
+      - REQ-INTEGRATIONS-1
+    tests:
+      - test_id: TAP-20
+        name: GitHub integration
+        service: integrations
+        requirement_key: REQ-INTEGRATIONS-1
+        priority: high
+        tags: [github, webhook]
+        owner: platform-integrations
+        duration: 14
+      - test_id: TAP-21
+        name: UiPath integration
+        service: integrations
+        requirement_key: REQ-INTEGRATIONS-1
+        priority: high
+        tags: [uipath, webhook]
+        owner: platform-integrations
+        duration: 14
+
+  configs:
+    priority: medium
+    requirements:
+      - REQ-CONFIG-1
+    tests:
+      - test_id: TAP-23
+        name: Config validation
+        service: configs
+        requirement_key: REQ-CONFIG-1
+        priority: medium
+        tags: [config, schema]
+        owner: platform-operations
+        duration: 6
+
+  ci:
+    priority: high
+    requirements:
+      - REQ-CI-1
+    tests:
+      - test_id: TAP-24
+        name: CI pipeline health
+        service: ci
+        requirement_key: REQ-CI-1
+        priority: high
+        tags: [ci, workflow]
+        owner: developer-experience
+        duration: 9
+
+  docker:
+    priority: medium
+    requirements:
+      - REQ-DOCKER-1
+    tests:
+      - test_id: TAP-25
+        name: Docker build validation
+        service: docker
+        requirement_key: REQ-DOCKER-1
+        priority: medium
+        tags: [docker, build]
+        owner: developer-experience
+        duration: 9
+
+smoke_tests:
+  - test_id: TAP-1
+    service: core
+    priority: high
+    tags: [smoke, auth]
+  - test_id: TAP-2
+    service: api
+    priority: high
+    tags: [smoke, api]
+  - test_id: TAP-6
+    service: tests
+    priority: medium
+    tags: [smoke, catalog]
+
+global_fallback_tests:
+  - test_id: TAP-1
+    service: core
+    priority: high
+    tags: [fallback, auth]
+  - test_id: TAP-2
+    service: api
+    priority: high
+    tags: [fallback, api]
+  - test_id: TAP-6
+    service: tests
+    priority: medium
+    tags: [fallback, catalog]
+  - test_id: TAP-20
+    service: integrations
+    priority: high
+    tags: [fallback, github]
